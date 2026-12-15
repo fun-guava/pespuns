@@ -11,6 +11,13 @@ body{
   gap: 32px;
 }
 
+/* Phone / narrow screens: stacked vertically */
+@media (max-width: 768px) {
+  .puzzle-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+}
 
 .grid {
   margin-top: 20px;
@@ -76,15 +83,20 @@ body{
 
 
 .verify-wrapper {
-    padding: 3px;
+    padding: 8px 12px; /* Optional: gives a slightly nicer clickable padding */
     border-radius: 8px;
     background-color: rgba(187, 184, 184, 0.9);
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 1rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+    cursor: pointer;
+
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 1);
 }
+
+
 
 #verify-btn.pes-bubble-btn {
   appearance: none;
@@ -104,12 +116,20 @@ body{
   transition: transform 0.1s ease;
 }
 
-#verify-btn.pes-bubble-btn:hover {
+/* #verify-btn.pes-bubble-btn:hover {
+  filter: brightness(0.95);
+} */
+.verify-wrapper:hover {
   filter: brightness(0.95);
 }
 
-#verify-btn.pes-bubble-btn:active {
+/* #verify-btn.pes-bubble-btn:active {
   transform: translateY(2px);
+} */
+.verify-wrapper:active {
+    transform: translateX(1px) translateY(2px);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+
 }
 
 .pes-bubble-bg {
