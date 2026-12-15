@@ -1,0 +1,50 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="styles.css">
+        <title>A Christmas collection of PES dad puns    </title>
+
+    </head>
+        <body>
+            <div class="grid"></div>
+            <!-- <button id="verify">Verify</button> -->
+
+
+<div class="verify-wrapper">
+  <button type="button" id="verify-btn" class="pes-bubble-btn">
+  <svg class="pes-bubble-bg" viewBox="0 0 100 125" aria-hidden="true">
+    <defs>
+      <!-- Exact PES speech-bubble silhouette: rectangle + bottom-left right-angled tail -->
+      <clipPath id="pes-bubble-clip">
+        <polygon points="0,0 100,0 100,100 50,100 50,125 25,100 0,100" />
+      </clipPath>
+    </defs>
+
+    <!-- Neutral base fill (white/light gray when 0% answered) -->
+    <polygon points="0,0 100,0 100,100 50,100 50,125 25,100 0,100" fill="#e5e7eb" />
+
+    <!-- Animated progress bars clipped inside the speech bubble -->
+    <g clip-path="url(#pes-bubble-clip)">
+      <!-- Red bar (Correct) rising from the bottom tip (y = 120) -->
+      <rect id="fill-correct" x="0" y="125" width="100" height="0" fill="#ed1c24" />
+      <!-- Blue bar (Wrong) stacked directly above red -->
+      <rect id="fill-wrong" x="0" y="125" width="100" height="0" fill="#0055a4" />
+    </g>
+
+    <!-- Crisp outline around the speech bubble -->
+    <polygon points="0,0 100,0 100,100 50,100 50,125 25,100 0,100"
+             fill="none" stroke="#111111" stroke-width="4" vector-effect="non-scaling-stroke" />
+  </svg>
+
+
+</button>
+<label for="verify-btn" class="verify-label">VERIFY</label> 
+
+</div>
+
+
+            <div id="results"></div>
+
+
+            <script src="script.js"></script>
+        </body>
+</html>
