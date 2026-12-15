@@ -1,7 +1,7 @@
 // SETUP THE GRID
 const grid = document.querySelector(".grid");
-const cols = 16;
-const rows = 19;
+const cols = 17;
+const rows = 18;
 const verifyBtn = document.getElementById("verify-btn");
 const fillCorrect = document.getElementById("fill-correct");
 const fillWrong = document.getElementById("fill-wrong");
@@ -34,111 +34,135 @@ for (let row = 0; row < rows ; row++) {
 
 
 const letterCells = [
-{row: 0, col: 8, solution:'P', status:'empty'},
-{row: 0, col: 12, solution:'S', status:'empty'},
-{row: 1, col: 8, solution:'A', status:'empty'},
-{row: 1, col: 10, solution:'C', status:'empty'},
-{row: 1, col: 12, solution:'T', status:'empty'},
-{row: 1, col: 15, solution:'M', status:'empty'},
-{row: 2, col: 3, solution:'S', status:'empty'},
-{row: 2, col: 6, solution:'B', status:'empty'},
-{row: 2, col: 7, solution:'U', status:'empty'},
-{row: 2, col: 8, solution:'R', status:'empty'},
-{row: 2, col: 9, solution:'R', status:'empty'},
-{row: 2, col: 10, solution:'O', status:'empty'},
-{row: 2, col: 11, solution:'C', status:'empty'},
-{row: 2, col: 12, solution:'R', status:'empty'},
-{row: 2, col: 13, solution:'A', status:'empty'},
-{row: 2, col: 14, solution:'T', status:'empty'},
-{row: 2, col: 15, solution:'A', status:'empty'},
+{row: 1, col: 11, solution:'P', status:'empty'},
+{row: 2, col: 9, solution:'P', status:'empty'},
+{row: 2, col: 11, solution:'L', status:'empty'},
+{row: 3, col: 2, solution:'B', status:'empty'},
 {row: 3, col: 3, solution:'U', status:'empty'},
-{row: 3, col: 8, solution:'L', status:'empty'},
-{row: 3, col: 10, solution:'M', status:'empty'},
-{row: 3, col: 12, solution:'A', status:'empty'},
-{row: 3, col: 15, solution:'R', status:'empty'},
-{row: 4, col: 3, solution:'J', status:'empty'},
-{row: 4, col: 8, solution:'E', status:'empty'},
-{row: 4, col: 10, solution:'R', status:'empty'},
-{row: 4, col: 12, solution:'S', status:'empty'},
-{row: 4, col: 15, solution:'X', status:'empty'},
-{row: 5, col: 3, solution:'I', status:'empty'},
-{row: 5, col: 6, solution:'M', status:'empty'},
-{row: 5, col: 8, solution:'M', status:'empty'},
-{row: 5, col: 10, solution:'A', status:'empty'},
-{row: 5, col: 12, solution:'B', status:'empty'},
-{row: 5, col: 15, solution:'I', status:'empty'},
-{row: 6, col: 3, solution:'A', status:'empty'},
-{row: 6, col: 6, solution:'A', status:'empty'},
-{row: 6, col: 8, solution:'E', status:'empty'},
-{row: 6, col: 10, solution:'G', status:'empty'},
-{row: 6, col: 12, solution:'O', status:'empty'},
-{row: 6, col: 15, solution:'M', status:'empty'},
-{row: 7, col: 2, solution:'P', status:'empty'},
-{row: 7, col: 3, solution:'L', status:'empty'},
-{row: 7, col: 4, solution:'A', status:'empty'},
-{row: 7, col: 5, solution:'I', status:'empty'},
-{row: 7, col: 6, solution:'N', status:'empty'},
-{row: 7, col: 7, solution:'I', status:'empty'},
-{row: 7, col: 8, solution:'E', status:'empty'},
-{row: 7, col: 9, solution:'R', status:'empty'},
-{row: 7, col: 10, solution:'E', status:'empty'},
-{row: 7, col: 12, solution:'U', status:'empty'},
-{row: 7, col: 15, solution:'U', status:'empty'},
-{row: 8, col: 3, solution:'I', status:'empty'},
-{row: 8, col: 6, solution:'I', status:'empty'},
-{row: 8, col: 8, solution:'T', status:'empty'},
-{row: 8, col: 12, solution:'R', status:'empty'},
-{row: 8, col: 15, solution:'M', status:'empty'},
-{row: 9, col: 3, solution:'S', status:'empty'},
-{row: 9, col: 6, solution:'F', status:'empty'},
-{row: 9, col: 8, solution:'E', status:'empty'},
-{row: 9, col: 12, solution:'D', status:'empty'},
-{row: 9, col: 14, solution:'C', status:'empty'},
-{row: 10, col: 3, solution:'M', status:'empty'},
-{row: 10, col: 6, solution:'I', status:'empty'},
-{row: 10, col: 8, solution:'U', status:'empty'},
-{row: 10, col: 12, solution:'E', status:'empty'},
-{row: 10, col: 14, solution:'A', status:'empty'},
-{row: 11, col: 3, solution:'O', status:'empty'},
-{row: 11, col: 6, solution:'E', status:'empty'},
-{row: 11, col: 8, solution:'R', status:'empty'},
-{row: 11, col: 14, solution:'M', status:'empty'},
-{row: 12, col: 6, solution:'S', status:'empty'},
-{row: 12, col: 14, solution:'A', status:'empty'},
-{row: 13, col: 6, solution:'T', status:'empty'},
-{row: 13, col: 14, solution:'R', status:'empty'},
-{row: 14, col: 0, solution:'C', status:'empty'},
-{row: 14, col: 1, solution:'O', status:'empty'},
-{row: 14, col: 2, solution:'M', status:'empty'},
-{row: 14, col: 3, solution:'U', status:'empty'},
-{row: 14, col: 4, solution:'N', status:'empty'},
-{row: 14, col: 5, solution:'H', status:'empty'},
-{row: 14, col: 6, solution:'A', status:'empty'},
-{row: 14, col: 7, solution:'O', status:'empty'},
-{row: 14, col: 8, solution:'E', status:'empty'},
-{row: 14, col: 9, solution:'U', status:'empty'},
-{row: 14, col: 10, solution:'R', status:'empty'},
-{row: 14, col: 11, solution:'O', status:'empty'},
-{row: 14, col: 12, solution:'P', status:'empty'},
-{row: 14, col: 13, solution:'E', status:'empty'},
-{row: 14, col: 14, solution:'A', status:'empty'},
-{row: 15, col: 14, solution:'D', status:'empty'},
-{row: 16, col: 14, solution:'E', status:'empty'},
-{row: 17, col: 14, solution:'A', status:'empty'},
-{row: 18, col: 14, solution:'U', status:'empty'},
+{row: 3, col: 4, solution:'R', status:'empty'},
+{row: 3, col: 5, solution:'R', status:'empty'},
+{row: 3, col: 6, solution:'O', status:'empty'},
+{row: 3, col: 7, solution:'C', status:'empty'},
+{row: 3, col: 8, solution:'R', status:'empty'},
+{row: 3, col: 9, solution:'A', status:'empty'},
+{row: 3, col: 10, solution:'T', status:'empty'},
+{row: 3, col: 11, solution:'A', status:'empty'},
+{row: 3, col: 13, solution:'M', status:'empty'},
+{row: 4, col: 7, solution:'A', status:'empty'},
+{row: 4, col: 9, solution:'R', status:'empty'},
+{row: 4, col: 11, solution:'I', status:'empty'},
+{row: 4, col: 13, solution:'A', status:'empty'},
+{row: 4, col: 15, solution:'P', status:'empty'},
+{row: 5, col: 0, solution:'M', status:'empty'},
+{row: 5, col: 1, solution:'A', status:'empty'},
+{row: 5, col: 2, solution:'R', status:'empty'},
+{row: 5, col: 3, solution:'X', status:'empty'},
+{row: 5, col: 4, solution:'I', status:'empty'},
+{row: 5, col: 5, solution:'M', status:'empty'},
+{row: 5, col: 6, solution:'U', status:'empty'},
+{row: 5, col: 7, solution:'M', status:'empty'},
+{row: 5, col: 9, solution:'L', status:'empty'},
+{row: 5, col: 11, solution:'N', status:'empty'},
+{row: 5, col: 13, solution:'R', status:'empty'},
+{row: 5, col: 15, solution:'R', status:'empty'},
+{row: 6, col: 7, solution:'A', status:'empty'},
+{row: 6, col: 9, solution:'E', status:'empty'},
+{row: 6, col: 11, solution:'I', status:'empty'},
+{row: 6, col: 13, solution:'X', status:'empty'},
+{row: 6, col: 15, solution:'E', status:'empty'},
+{row: 7, col: 7, solution:'R', status:'empty'},
+{row: 7, col: 9, solution:'M', status:'empty'},
+{row: 7, col: 11, solution:'E', status:'empty'},
+{row: 7, col: 13, solution:'I', status:'empty'},
+{row: 7, col: 15, solution:'S', status:'empty'},
+{row: 8, col: 1, solution:'C', status:'empty'},
+{row: 8, col: 2, solution:'O', status:'empty'},
+{row: 8, col: 3, solution:'M', status:'empty'},
+{row: 8, col: 4, solution:'U', status:'empty'},
+{row: 8, col: 5, solution:'N', status:'empty'},
+{row: 8, col: 6, solution:'H', status:'empty'},
+{row: 8, col: 7, solution:'A', status:'empty'},
+{row: 8, col: 8, solution:'O', status:'empty'},
+{row: 8, col: 9, solution:'E', status:'empty'},
+{row: 8, col: 10, solution:'U', status:'empty'},
+{row: 8, col: 11, solution:'R', status:'empty'},
+{row: 8, col: 12, solution:'O', status:'empty'},
+{row: 8, col: 13, solution:'P', status:'empty'},
+{row: 8, col: 14, solution:'E', status:'empty'},
+{row: 8, col: 15, solution:'I', status:'empty'},
+{row: 8, col: 16, solution:'A', status:'empty'},
+{row: 9, col: 1, solution:'O', status:'empty'},
+{row: 9, col: 3, solution:'A', status:'empty'},
+{row: 9, col: 7, solution:'D', status:'empty'},
+{row: 9, col: 9, solution:'N', status:'empty'},
+{row: 9, col: 11, solution:'E', status:'empty'},
+{row: 9, col: 13, solution:'A', status:'empty'},
+{row: 9, col: 15, solution:'D', status:'empty'},
+{row: 10, col: 0, solution:'A', status:'empty'},
+{row: 10, col: 1, solution:'M', status:'empty'},
+{row: 10, col: 2, solution:'A', status:'empty'},
+{row: 10, col: 3, solution:'N', status:'empty'},
+{row: 10, col: 4, solution:'D', status:'empty'},
+{row: 10, col: 5, solution:'E', status:'empty'},
+{row: 10, col: 6, solution:'M', status:'empty'},
+{row: 10, col: 7, solution:'E', status:'empty'},
+{row: 10, col: 8, solution:'N', status:'empty'},
+{row: 10, col: 9, solution:'T', status:'empty'},
+{row: 10, col: 13, solution:'N', status:'empty'},
+{row: 10, col: 15, solution:'A', status:'empty'},
+{row: 11, col: 1, solution:'R', status:'empty'},
+{row: 11, col: 3, solution:'I', status:'empty'},
+{row: 11, col: 7, solution:'A', status:'empty'},
+{row: 11, col: 9, solution:'E', status:'empty'},
+{row: 11, col: 15, solution:'N', status:'empty'},
+{row: 12, col: 1, solution:'A', status:'empty'},
+{row: 12, col: 3, solution:'F', status:'empty'},
+{row: 12, col: 7, solution:'U', status:'empty'},
+{row: 12, col: 9, solution:'U', status:'empty'},
+{row: 12, col: 15, solution:'C', status:'empty'},
+{row: 13, col: 1, solution:'G', status:'empty'},
+{row: 13, col: 3, solution:'I', status:'empty'},
+{row: 13, col: 9, solution:'R', status:'empty'},
+{row: 13, col: 15, solution:'E', status:'empty'},
+{row: 14, col: 1, solution:'E', status:'empty'},
+{row: 14, col: 3, solution:'E', status:'empty'},
+{row: 15, col: 3, solution:'S', status:'empty'},
+{row: 15, col: 4, solution:'U', status:'empty'},
+{row: 15, col: 5, solution:'J', status:'empty'},
+{row: 15, col: 6, solution:'I', status:'empty'},
+{row: 15, col: 7, solution:'A', status:'empty'},
+{row: 15, col: 8, solution:'L', status:'empty'},
+{row: 15, col: 9, solution:'I', status:'empty'},
+{row: 15, col: 10, solution:'S', status:'empty'},
+{row: 15, col: 11, solution:'M', status:'empty'},
+{row: 15, col: 12, solution:'O', status:'empty'},
+{row: 16, col: 3, solution:'T', status:'empty'},
+{row: 17, col: 0, solution:'S', status:'empty'},
+{row: 17, col: 1, solution:'T', status:'empty'},
+{row: 17, col: 2, solution:'R', status:'empty'},
+{row: 17, col: 3, solution:'A', status:'empty'},
+{row: 17, col: 4, solution:'S', status:'empty'},
+{row: 17, col: 5, solution:'B', status:'empty'},
+{row: 17, col: 6, solution:'O', status:'empty'},
+{row: 17, col: 7, solution:'U', status:'empty'},
+{row: 17, col: 8, solution:'R', status:'empty'},
+{row: 17, col: 9, solution:'D', status:'empty'},
+{row: 17, col: 10, solution:'E', status:'empty'},
 ]
 
 const clueNumberCells = [
-    {row: 0, col: 8},
-    {row: 0, col: 12},
-    {row: 1, col: 10},
-    {row: 1, col: 15},
-    {row: 2, col: 3},
-    {row: 2, col: 6},
-    {row: 5, col: 6},
-    {row: 7, col: 2},
-    {row: 9, col: 14},
-    {row: 14, col: 0},
+    {row: 1, col: 11},
+    {row: 2, col: 9},
+    {row: 3, col: 2},
+    {row: 3, col: 7},
+    {row: 3, col: 13},
+    {row: 4, col: 15},
+    {row: 5, col: 0},
+    {row: 8, col: 1},
+    {row: 8, col: 3},
+    {row: 10, col: 0},
+    {row: 15, col: 3},
+    {row: 17, col: 0},
 ]
 
 for (let i = 0; i < clueNumberCells.length; i++) {
@@ -170,6 +194,35 @@ clueNumberCells.forEach(cell => {
     letterCell.appendChild(numberSpan);
 });
 
+// Hover definitions
+clueNumberCells.forEach(cell => {
+    const letterCell = document.querySelector(`.letter_cell[data-row="${cell.row}"][data-col="${cell.col}"]`);
+    letterCell.addEventListener("mouseover", () => {
+        console.log(`Hovering over clue number ${cell.number}`);
+    });
+})
+
+// Definitions
+const definitions = [
+'1 - (FR) Séance du Parlement européen où tout le monde passe la semaine à se lamenter.',
+'2 - (FR) Élu qui a une très mauvaise relation avec la vérité',
+'3 - (PT) Um funcionário teimoso com orelhas muito compridas.',
+'4 - (FR) Compagnon de lutte qui tente de sauver un parti en plein naufrage',
+'5 - (EN) (EN) Sweet almond paste served at a Christmas party congress.',
+'6 - (FR) Organe statutaire, debout sur la table',
+'7 - (EN) The absolute upper limit of proletarians from all countries uniting',
+'8(H) - (PT) O sacramento sagrado de assinar tratados em Bruxelas',
+'8(V) - (EN) The quiet fury felt when a fellow socialist steals your speaking slot at the party congress.',
+'9 - (ES) What PES employees throw when the last amendment is adopted, before the european elections',
+'10 - (FR) Proposition de changement d\'une résolution, parfois effilée',
+'11 - (PT) Filosofia progressista, se precisasse de uma boa lavagem.',
+'12 - (FR) Gaffe diplomatique commise lors d\'une session plénière en Alsace.',
+]
+
+definitions.sort((a, b) => parseInt(a) - parseInt(b));
+
+const definitionsDiv = document.getElementById("definitions");
+definitionsDiv.innerHTML = definitions.map(def => `<p>${def}</p>`).join('');
 
 // GAME LOGIC
 let correctAnswers = 0;
@@ -214,6 +267,9 @@ function verifyAnswers() {
 
     // Boost early progress visually using a 0.65 power curve (still hits 100% at totalCells)
     const answeredRatio = totalAnswered / totalCells;
+    if (answeredRatio === 1) {
+        console.log("Youn win");
+    }
     const boostedTotalHeight = Math.pow(answeredRatio, 0.65) * totalHeight;
 
     // Split that boosted height proportionally between right and wrong answers
@@ -233,10 +289,35 @@ function verifyAnswers() {
 
 
 // RESULTS DISPLAY
-const resultsDiv = document.getElementById("results");
 function resetCounters() {
     correctAnswers = 0;
     wrongAnswers = 0;
 }
 
 
+
+
+// ARROW KEY NAVIGATION
+document.querySelectorAll(".letter_cell").forEach(cellDiv => {
+    const row = parseInt(cellDiv.dataset.row);
+    const col = parseInt(cellDiv.dataset.col);
+    const input = cellDiv.querySelector("input");
+
+    input.addEventListener("keydown", (e) => {
+        let targetRow = row;
+        let targetCol = col;
+
+        if (e.key === "ArrowUp") targetRow--;
+        else if (e.key === "ArrowDown") targetRow++;
+        else if (e.key === "ArrowLeft") targetCol--;
+        else if (e.key === "ArrowRight") targetCol++;
+        else return;
+
+        const nextInput = document.querySelector(`.letter_cell[data-row="${targetRow}"][data-col="${targetCol}"] input`);
+        if (nextInput) {
+            e.preventDefault();
+            nextInput.focus();
+            nextInput.select();
+        }
+    });
+});

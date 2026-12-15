@@ -1,9 +1,12 @@
+body{
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
 .grid {
   margin-top: 20px;
   margin-left: 20px;
   display: grid;
-  grid-template-columns: repeat(16, 1fr);
-  grid-template-rows: repeat(19, 1fr);
+  grid-template-columns: repeat(17, 1fr);
+  grid-template-rows: repeat(18, 1fr);
   
   /* Keeps the 16:19 proportions intact and responsive */
   width: min(90vw, 560px);
@@ -62,6 +65,9 @@
 
 
 .verify-wrapper {
+    padding: 3px;
+    border-radius: 8px;
+    background-color: rgba(187, 184, 184, 0.9);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -103,9 +109,8 @@
 }
 
 .verify-label {
-  font-family: "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 200;
   letter-spacing: 0.5px;
   color: #111111;
   cursor: pointer;
