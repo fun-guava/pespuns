@@ -1,6 +1,17 @@
 body{
     font-family: "Helvetica Neue", Arial, sans-serif;
 }
+
+/* Desktop: side by side */
+.puzzle-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+
 .grid {
   margin-top: 20px;
   margin-left: 20px;

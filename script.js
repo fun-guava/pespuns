@@ -221,7 +221,7 @@ const definitions = [
 
 definitions.sort((a, b) => parseInt(a) - parseInt(b));
 
-const definitionsDiv = document.getElementById("definitions");
+const definitionsDiv = document.getElementById("definitions-column");
 definitionsDiv.innerHTML = definitions.map(def => `<p>${def}</p>`).join('');
 
 // GAME LOGIC
