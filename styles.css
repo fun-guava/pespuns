@@ -19,6 +19,13 @@ body{
   }
 }
 
+#heading {
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
 .grid {
   margin-top: 20px;
   margin-left: 20px;
@@ -152,4 +159,73 @@ body{
 #fill-correct,
 #fill-wrong {
   transition: y 0.45s ease, height 0.45s ease;
+}
+
+
+
+
+
+
+
+
+
+
+/* Floating red square that starts over the PES button and zooms to center */
+.win-overlay {
+  position: fixed;
+  background-color: #ed1c24; /* Same PES red as #fill-correct */
+  border: 4px solid #111111;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+
+  /* Smooth zoom & morph */
+  transition:
+    top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.65s ease;
+}
+
+/* Final zoomed state in the middle of the screen */
+.win-overlay.is-centered {
+  top: 50% !important;
+  left: 50% !important;
+  width: min(82vw, 340px) !important;
+  height: min(82vw, 340px) !important;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+}
+
+/* Text fades in once the square expands */
+.win-message {
+  opacity: 0;
+  transform: scale(0.85);
+  font-size: clamp(1.3rem, 5vw, 1.85rem);
+  letter-spacing: 0.5px;
+  padding: 16px;
+  transition: opacity 0.35s ease 0.35s, transform 0.35s ease 0.35s;
+}
+
+.win-overlay.is-centered .win-message {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.win-subtext {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.85;
 }

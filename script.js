@@ -194,13 +194,7 @@ clueNumberCells.forEach(cell => {
     letterCell.appendChild(numberSpan);
 });
 
-// Hover definitions
-clueNumberCells.forEach(cell => {
-    const letterCell = document.querySelector(`.letter_cell[data-row="${cell.row}"][data-col="${cell.col}"]`);
-    letterCell.addEventListener("mouseover", () => {
-        console.log(`Hovering over clue number ${cell.number}`);
-    });
-})
+
 
 // Definitions
 const definitions = [
@@ -268,7 +262,7 @@ function verifyAnswers() {
     // Boost early progress visually using a 0.65 power curve (still hits 100% at totalCells)
     const answeredRatio = totalAnswered / totalCells;
     if (answeredRatio === 1) {
-        console.log("Youn win");
+        triggerCompletion();
     }
     const boostedTotalHeight = Math.pow(answeredRatio, 0.65) * totalHeight;
 
@@ -321,3 +315,49 @@ document.querySelectorAll(".letter_cell").forEach(cellDiv => {
         }
     });
 });
+
+
+
+
+
+// ON WIN ANIMATION
+// COMPLETION ZOOM ANIMATION
+function triggerCompletion() {
+    // Prevent duplicate overlays if clicked twice
+    if (document.querySelector(".win-overlay")) return;
+
+    // Measure the exact position and size of the PES bubble button on screen
+    const rect = verifyBtn.getBoundingClientRect();
+
+    const overlay = document.createElement("div");
+    overlay.classList.add("win-overlay");
+
+    // Start directly over the square portion of the PES button (top 80% of the 100x125 SVG)
+    overlay.style.top = `${rect.top}px`;
+    overlay.style.left = `${rect.left}px`;
+    overlay.style.width = `${rect.width}px`;
+    overlay.style.height = `${rect.height * 0.8}px`;
+
+    overlay.innerHTML = `
+        <div class="win-message">
+            Congratulations!
+            <span class="win-subtext">(Tap anywhere on the square to close)</span>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    // Force browser to register the starting coordinates before zooming to center
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            overlay.classList.add("is-centered");
+        });
+    });
+
+    // Let the user dismiss it by clicking/tapping
+    overlay.addEventListener("click", () => {
+        overlay.classList.remove("is-centered");
+        setTimeout(() => overlay.remove(), 650);
+    });
+}
+
