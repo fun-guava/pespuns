@@ -202,7 +202,7 @@ const definitions = [
 '2 - (FR) Élu qui a une très mauvaise relation avec la vérité',
 '3 - (PT) Um funcionário teimoso com orelhas muito compridas.',
 '4 - (FR) Compagnon de lutte qui tente de sauver un parti en plein naufrage',
-'5 - (EN) (EN) Sweet almond paste served at a Christmas party congress.',
+'5 - (EN) Sweet almond paste served at a Christmas party congress.',
 '6 - (FR) Organe statutaire, debout sur la table',
 '7 - (EN) The absolute upper limit of proletarians from all countries uniting',
 '8(H) - (PT) O sacramento sagrado de assinar tratados em Bruxelas',
