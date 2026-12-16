@@ -31,7 +31,7 @@ body{
   margin-left: 20px;
   display: grid;
   grid-template-columns: repeat(17, 1fr);
-  grid-template-rows: repeat(18, 1fr);
+  grid-template-rows: repeat(17, 1fr);
   
   /* Keeps the 16:19 proportions intact and responsive */
   width: min(90vw, 560px);
