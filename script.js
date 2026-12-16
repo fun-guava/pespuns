@@ -341,8 +341,7 @@ function triggerCompletion() {
 
     overlay.innerHTML = `
         <div class="win-message">
-            Congratulations!
-            <span class="win-subtext">(Tap anywhere on the square to close)</span>
+            Congratulations! The password to open the file is "hohoho"
         </div>
     `;
 
@@ -356,10 +355,10 @@ function triggerCompletion() {
     });
 
     // Let the user dismiss it by clicking/tapping
-    overlay.addEventListener("click", () => {
-        overlay.classList.remove("is-centered");
-        setTimeout(() => overlay.remove(), 650);
-    });
+    // overlay.addEventListener("click", () => {
+    //     overlay.classList.remove("is-centered");
+    //     setTimeout(() => overlay.remove(), 650);
+    // });
 }
 
 // DIRECTION-LOCKED AUTO-ADVANCE
