@@ -211,7 +211,7 @@ const definitions = [
 '9 - (EN) Recovery and Resilience documents, if you subscribe for exclusive content',				
 '10 - (FR) Compagnon de lutte de l\'unité COM',				
 '11 - (PT) O sacramento sagrado de assinar tratados em Bruxelas',				
-'12 - (PT) Um funcionário teimoso com orelhas muito compridas',				
+'12 - (PT) Funcionário europeu muito teimoso',				
 ]
 
 definitions.sort((a, b) => parseInt(a) - parseInt(b));
@@ -341,7 +341,7 @@ function triggerCompletion() {
 
     overlay.innerHTML = `
         <div class="win-message">
-            Congratulations! The password to open the file is "hohoho"
+            Congratulations! <br> The password to open the file is "hohoho"
         </div>
     `;
 
