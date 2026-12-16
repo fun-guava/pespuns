@@ -422,3 +422,40 @@ document.querySelectorAll(".letter_cell input").forEach(input => {
         }
     });
 });
+
+
+function updateProgressBar() {
+    const totalCells = letterCells.length;
+    const totalHeight = 125;
+    const totalAnswered = correctAnswers + wrongAnswers;
+
+    const answeredRatio = totalAnswered / totalCells;
+    const boostedTotalHeight = Math.pow(answeredRatio, 0.65) * totalHeight;
+
+    const correctHeight = totalAnswered > 0 ? (correctAnswers / totalAnswered) * boostedTotalHeight : 0;
+    const wrongHeight = totalAnswered > 0 ? (wrongAnswers / totalAnswered) * boostedTotalHeight : 0;
+
+    fillCorrect.setAttribute("y", totalHeight - correctHeight);
+    fillCorrect.setAttribute("height", correctHeight);
+
+    fillWrong.setAttribute("y", totalHeight - (correctHeight + wrongHeight));
+    fillWrong.setAttribute("height", wrongHeight);
+}
+
+function clearErrors() {
+    letterCells.forEach(cell => {
+        if (cell.status === "wrong") {
+            const letterCell = document.querySelector(`.letter_cell[data-row="${cell.row}"][data-col="${cell.col}"]`);
+            const input = letterCell.querySelector("input");
+
+            input.value = "";
+            cell.status = "empty";
+            letterCell.classList.remove("wrong_letter");
+        }
+    });
+
+    wrongAnswers = 0;
+    updateProgressBar();
+}
+
+document.getElementById("clear-errors-btn").addEventListener("click", clearErrors);
