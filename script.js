@@ -361,3 +361,64 @@ function triggerCompletion() {
     });
 }
 
+// DIRECTION-LOCKED AUTO-ADVANCE
+let currentDirection = "horizontal";
+
+function getLetterInput(row, col) {
+    return document.querySelector(`.letter_cell[data-row="${row}"][data-col="${col}"] input`);
+}
+
+// 1. Set direction when you manually click/tap a starting cell
+document.querySelectorAll(".letter_cell").forEach(cellDiv => {
+    const row = parseInt(cellDiv.dataset.row);
+    const col = parseInt(cellDiv.dataset.col);
+
+    cellDiv.addEventListener("pointerdown", () => {
+        const hasRight = !!getLetterInput(row, col + 1);
+        const hasDown = !!getLetterInput(row + 1, col);
+        const hasLeft = !!getLetterInput(row, col - 1);
+        const hasUp = !!getLetterInput(row - 1, col);
+
+        // If clicking the start of a word (or an isolated cell): horizontal first, else vertical
+        if (!hasLeft && hasRight) {
+            currentDirection = "horizontal";
+        } else if (!hasUp && hasDown) {
+            currentDirection = "vertical";
+        } else if (hasLeft || hasRight) {
+            // Clicking inside an existing horizontal word
+            currentDirection = "horizontal";
+        } else if (hasUp || hasDown) {
+            // Clicking inside an existing vertical word
+            currentDirection = "vertical";
+        }
+    });
+});
+
+// 2. Also update direction if you navigate with Arrow keys
+document.querySelectorAll(".letter_cell input").forEach(input => {
+    const cellDiv = input.parentElement;
+    const row = parseInt(cellDiv.dataset.row);
+    const col = parseInt(cellDiv.dataset.col);
+
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            currentDirection = "horizontal";
+        } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            currentDirection = "vertical";
+        }
+    });
+
+    // 3. Advance strictly along currentDirection until the end of the word
+    input.addEventListener("input", () => {
+        if (!input.value.trim()) return;
+
+        const nextInput = currentDirection === "horizontal"
+            ? getLetterInput(row, col + 1)
+            : getLetterInput(row + 1, col);
+
+        if (nextInput) {
+            nextInput.focus();
+            nextInput.select();
+        }
+    });
+});
